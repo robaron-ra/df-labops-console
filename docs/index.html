@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>DF LabOps Console</title>
+<meta name="description" content="Case and evidence management for police digital forensics labs, from an officer’s request to release.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140c0d);--ink:light-dark(#191314,#f6eeee);--soft:light-dark(#5b4d4f,#c3b2b4);--red:#c8161d;--pale:light-dark(#fbe3e2,#2b1214);--line:light-dark(#e3d3d3,#432a2c);--blue:light-dark(#1d5fe0,#7fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure,dl,dd{margin:0}
+h1,h2{font-weight:850;font-stretch:80%;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,60px)}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:21px;line-height:1.2;font-weight:750}
+section,header,footer{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+section>*,header>*,footer>*{max-width:1240px;margin-inline:auto}
+img{display:block;width:100%;height:auto;border-radius:10px}
+a{color:var(--blue)}
+.demo{margin-top:28px}video{display:block;width:100%;height:auto;border-radius:10px;background:#140c0d}
+header{background:var(--red);color:#fff;padding-bottom:0}
+header .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+header p{font-size:19px;line-height:1.45}
+header figure{margin-top:clamp(28px,4vw,48px);margin-bottom:-90px;position:relative}
+header img{box-shadow:0 26px 60px -18px #0009}
+.under{padding-top:112px;padding-bottom:0}
+.note{color:var(--soft);font-size:15px;max-width:70ch}
+.tape{height:46px;padding:0;overflow:hidden;background:var(--red);color:#fff;white-space:nowrap;font-weight:900;font-stretch:78%;font-size:25px;line-height:46px;letter-spacing:.02em}
+.tape span{max-width:none;margin:0 22px 0 0}
+.steps{display:grid;gap:clamp(40px,6vw,76px);margin-top:clamp(30px,4vw,52px);padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:18px 52px;align-items:center}
+.steps li:nth-child(even)>div{order:2}.steps li:nth-child(even){grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
+.steps p,.two p{margin-top:10px;max-width:58ch}
+.crop{max-height:470px;overflow:hidden;border-radius:10px;border:1px solid var(--line)}.crop img{border-radius:0}
+.pale{background:var(--pale)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:28px 52px;align-items:center}
+.two.flip{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
+.two ul{padding-left:20px;margin-top:16px}.two li{margin-top:8px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.nums dt{font-weight:850;font-stretch:80%;font-size:clamp(38px,5vw,58px);line-height:1;color:light-dark(var(--red),#ff7d80)}.nums div{display:flex;flex-direction:column}.nums dd{font-size:15px;line-height:1.35;margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 52px;margin-top:32px}
+.facts p{margin-top:6px;color:var(--soft)}
+.next{background:var(--red);color:#fff}.next ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px;margin-top:34px;padding:0;list-style:none}.next li{border-top:3px solid #fff;padding-top:14px}.next p{margin-top:8px}
+footer{display:block;font-size:15px;color:var(--soft)}
+@media(max-width:820px){header .top,.two,.two.flip,.steps li,.steps li:nth-child(even),.facts,.next ol{grid-template-columns:minmax(0,1fr)}.steps li:nth-child(even)>div{order:0}header figure{margin-bottom:-40px}.under{padding-top:62px}.crop{max-height:380px}}
+</style></head><body>
+<header>
+  <div class="top"><h1>DF LabOps Console</h1><p>Case and evidence management for police digital forensics labs, from an officer’s request to the day the device goes back.</p></div>
+  <figure><img src="img/case-acquisition.png" width="1860" height="1170" alt="A case open in the console: the case queue on the left, and an extraction of a Samsung Galaxy S24 recorded on the right"></figure>
+</header>
+<section class="under"><div><p class="note">Every name, case and number in these screenshots is made up. The product is in development and not yet in use by an agency. It is designed by a digital forensics examiner.</p></div></section>
+
+<section id="demo">
+  <h2>See it in one minute</h2>
+  <figure class="demo"><video controls preload="metadata" playsinline poster="img/case-acquisition.png" width="1860" height="1170"><source src="demo.webm" type="video/webm">Your browser can’t play this video. The same screens are shown below.</video></figure>
+</section>
+
+<section>
+  <h2>Follow one phone through the lab</h2>
+  <ol class="steps">
+    <li><div><h3>A detective asks for the exam</h3><p>One form covers the device, the legal authority and what to look for. Its questions change with the device, and mistakes are caught while they type. Afterward they can see who has the case and where it stands.</p></div>
+      <figure class="crop"><img src="img/officer-device.png" width="1350" height="1500" loading="lazy" alt="The Anytown Police request form with a case number, offense and summary filled in"></figure></li>
+    <li><div><h3>The lab always knows where it is</h3><p>Every move is recorded with who, when, and when it was logged. If something is entered late, the record keeps both times.</p></div>
+      <figure class="crop"><img src="img/inventory.png" width="1445" height="750" loading="lazy" alt="A list of eight evidence items with barcode, case, storage location and status"></figure></li>
+    <li><div><h3>The report starts from the record</h3><p>Devices, tools, versions, dates and methods are filled in from what was recorded. The examiner writes the findings. Drafts are kept, and a colleague can review it before it is final.</p></div>
+      <figure class="crop"><img src="img/report.png" width="1860" height="1170" loading="lazy" alt="The report writer, with case details on the left ready to place into the report"></figure></li>
+  </ol>
+</section>
+
+<div class="tape" aria-hidden="true" id="tape"></div>
+<section class="pale"><div class="two flip">
+  <figure><img src="img/release.png" width="1440" height="761" loading="lazy" alt="A question on releasing a phone with no barcode: the lab’s location history is its only chain of custody"></figure>
+  <div><h2>Real work has exceptions</h2><p>A phone arrives at 2 AM and there is no time to book it in. The examiner says why it has no barcode and gets to work. The lab sees it on a list until that is settled, and whoever hands it back is asked to confirm its chain of custody.</p></div>
+</div></section>
+
+<section><div class="two">
+  <div><h2>Each lab decides how it works</h2><p>Most software picks one way and makes every lab follow it. Here the lab’s admin chooses, and each choice comes with an example in plain words.</p>
+    <dl class="nums"><div><dt>46</dt><dd>rules on how work is done</dd></div><div><dt>28</dt><dd>dropdown lists to edit</dd></div><div><dt>22</dt><dd>request form questions</dd></div></dl>
+    <p>Labs can also add their own fields, statuses and report templates, then move the whole setup to another install as one file.</p></div>
+  <figure><img src="img/set-cases.png" width="1040" height="960" loading="lazy" alt="Settings for cases, each with an example, such as what happens when an examiner takes over a case"></figure>
+</div></section>
+
+<section class="pale">
+  <h2>Built for evidence</h2>
+  <div class="facts">
+    <div><h3>It runs on the agency’s own server</h3><p>The agency keeps its records. There is no shared cloud holding every lab’s cases.</p></div>
+    <div><h3>Corrections never erase</h3><p>What an officer sent stays, with each correction signed and dated beneath it.</p></div>
+    <div><h3>It never holds an extraction</h3><p>The app records the work done on a device. The data taken from it stays in the lab’s own storage.</p></div>
+    <div><h3>735 automated tests</h3><p>They all have to pass before a change goes in. The stack is Node, React, TypeScript and PostgreSQL.</p></div>
+  </div>
+</section>
+
+<section class="next">
+  <h2>One AI built it. A second should check it.</h2>
+  <ol>
+    <li><h3>Now</h3><p>The software is developed with Claude, directed and tested by an examiner who knows the work.</p></li>
+    <li><h3>Next, before release</h3><p>Grok audits it independently: security, chain of custody, and how data is handled. It reads the code, never case records.</p></li>
+    <li><h3>After that</h3><p>The two work together. One builds, the other reviews, and the tests decide.</p></li>
+  </ol>
+</section>
+<footer><p>The source code is private because this is a commercial product for law enforcement. A live walkthrough is available on request.</p></footer>
+<script>{document.getElementById('tape').innerHTML='<span>EVIDENCE</span><span>DO NOT TAMPER</span>'.repeat(14)}</script>
+</body></html>
