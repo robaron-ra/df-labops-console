@@ -66,17 +66,17 @@ Some of the rules the code is held to:
 - **It never holds an extraction.** The app records the work done on a device, not the data taken from it.
 - **735 automated tests** have to pass before a change goes in, and new features are tried in a browser on a throwaway copy of the database.
 
-## Where Grok comes in
+## What's next: Grok
 
-The app has been developed with Claude, directed and tested by an examiner who knows the work. An AI checking its own code can miss the same thing twice, so Grok's job is to be the second opinion:
+Everything so far was built with Claude, directed and tested by an examiner who knows the work. The next step is to find out whether Grok can do it better.
 
-1. **An independent audit before release.** Access rules, chain of custody, data handling, and the places where two people act at once.
-2. **Review of every larger change after that.** One model builds, the other reviews, and the tests decide.
-3. **Trying to break it.** Writing the test cases the builder did not think of.
+1. **Audit.** Grok reviews the whole app before release: access rules, chain of custody, data handling, and the places where two people act at once.
+2. **Build.** Grok takes on real features, held to the same rules and the same tests.
+3. **Lead.** If it does the better job, it becomes the main builder.
 
-This has not started yet. It is what access to Grok would be used for.
+Whichever model writes the code, a different one checks it. This work has not started yet.
 
-**What Grok will not do is read evidence.** Case records stay on the agency's server, and no AI service is given them.
+**No AI is given case records.** They stay on the agency's server.
 
 ## Rights
 
